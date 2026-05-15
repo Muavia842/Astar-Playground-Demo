@@ -1,0 +1,31 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build / temp outputs (project is build-free — these are just safety nets)
+node_modules/
+dist/
+build/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local working files
+_test*.mjs
+_dbg*.mjs
+_p*test.mjs
+index.original.html
+
+# Local environment
+.env
+.env.local

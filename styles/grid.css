@@ -1,0 +1,176 @@
+/* ═══════════════════════ GRID + PATH SVG STYLES ═════════════════════════ */
+
+#grid {
+  display: block;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Cell colours ──────────────────────────────────────────────────────── */
+.cell-bg {
+  fill: var(--color-surface);
+  stroke: var(--color-grid-line);
+  stroke-width: 1;
+  pointer-events: all;
+  transition: fill var(--motion-fast) var(--ease);
+}
+.cell-blocked {
+  fill: var(--color-obstacle);
+  transition: fill var(--motion-fast) var(--ease);
+}
+.cell-closed {
+  fill: var(--color-cell-closed);
+  animation: cell-appear var(--motion-med) var(--ease);
+}
+.cell-open {
+  fill: var(--color-cell-open);
+  animation: cell-appear var(--motion-med) var(--ease);
+}
+.cell-start { fill: var(--color-start); }
+.cell-goal  { fill: var(--color-goal); }
+.cell-terrain { fill: var(--color-terrain); }
+.cell-num {
+  font-size: 7px;
+  fill: var(--color-text-muted);
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes cell-appear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Playground paths ──────────────────────────────────────────────────── */
+.path-raw {
+  stroke: var(--color-path-raw);
+  stroke-width: 3;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.path-collapsed {
+  stroke: var(--color-path-collapsed);
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  animation: path-draw var(--motion-slow) var(--ease);
+}
+.path-simplified {
+  stroke: var(--color-path-simplified);
+  stroke-width: 3;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 5, 4;
+}
+.marker-dot           { r: 3.5; }
+.marker-dot.collapsed  { fill: var(--color-path-collapsed); }
+.marker-dot.simplified { fill: var(--color-path-simplified); }
+
+@keyframes path-draw {
+  from { stroke-dasharray: 0 2000; }
+  to   { stroke-dasharray: 2000 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell-closed, .cell-open, .path-collapsed { animation: none; }
+}
+
+/* ── Anatomy paths ─────────────────────────────────────────────────────── */
+.path-chosen {
+  stroke: var(--color-brand);
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.path-alt-above {
+  stroke: var(--color-alt-above);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+.path-alt-below {
+  stroke: var(--color-alt-below);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+.marker-alt-above { fill: var(--color-alt-above); }
+.marker-alt-below { fill: var(--color-alt-below); }
+.marker-dot.chosen { fill: var(--color-brand); }
+.seg-before {
+  stroke: var(--color-segment-before);
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.seg-current {
+  stroke: var(--color-brand);
+  stroke-width: 4.5;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.seg-after {
+  stroke: var(--color-segment-after);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 4, 3;
+}
+
+/* ── Simulation cell states ────────────────────────────────────────────── */
+.cell-sim-closed { fill: var(--color-sim-closed); }
+.cell-sim-open   { fill: var(--color-sim-open); }
+.cell-sim-current {
+  fill: var(--color-sim-current);
+  stroke: var(--color-sim-current-stroke);
+  stroke-width: 1.5;
+  animation: pulse var(--motion-slow) var(--ease);
+}
+
+@keyframes pulse {
+  0%   { filter: drop-shadow(0 0 0 var(--color-sim-current-stroke)); }
+  50%  { filter: drop-shadow(0 0 4px var(--color-sim-current-stroke)); }
+  100% { filter: drop-shadow(0 0 0 var(--color-sim-current-stroke)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell-sim-current { animation: none; }
+}
+
+/* ── Waypoints ─────────────────────────────────────────────────────────── */
+.waypoint-dot {
+  fill: var(--color-surface);
+  stroke: var(--color-brand);
+  stroke-width: 2.5;
+  cursor: grab;
+  transition: fill var(--motion-fast) var(--ease),
+              stroke var(--motion-fast) var(--ease);
+}
+.waypoint-dot:hover {
+  fill: var(--color-brand-soft);
+  stroke: var(--color-brand-hover);
+}
+.waypoint-dot.dragging {
+  cursor: grabbing;
+  fill: var(--color-brand-soft);
+}
+.path-drag-zone {
+  stroke: transparent;
+  stroke-width: 14;
+  fill: none;
+  cursor: crosshair;
+}

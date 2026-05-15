@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell *)",
+      "Bash(rmdir srcalgorithms *)",
+      "Bash(mkdir -p styles src/algorithms src/render src/ui src/interactions)",
+      "Bash(node -e ' *)",
+      "Bash(node ./_t.mjs)",
+      "Bash(rm ./_t.mjs)"
+    ]
+  }
+}

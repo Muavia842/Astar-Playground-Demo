@@ -1,0 +1,249 @@
+/* ═══════════════════════ BASE: reset, typography, layout ════════════════ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Top app shell ───────────────────────────────────────────────────────── */
+#app {
+  display: grid;
+  grid-template-rows: var(--topbar-height) 1fr;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+#topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 20;
+  position: relative;
+  box-shadow: var(--shadow-xs);
+}
+
+#topbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--color-text-heading);
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+#topbar .brand .logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--color-brand), var(--color-accent));
+  color: white;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1;
+  box-shadow: var(--shadow-sm);
+}
+#topbar .brand .subtitle {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 12px;
+  margin-left: 4px;
+  display: none;
+}
+@media (min-width: 720px) {
+  #topbar .brand .subtitle { display: inline; }
+}
+
+#topbar .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+}
+
+/* ── Main content row: stage + sidebar ───────────────────────────────────── */
+#content {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+#stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The grid SVG lives inside an inner wrapper so the tip strip + status bar
+   can flank it without overlapping. */
+#stage-inner {
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#side {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  border-left: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: width var(--motion-med) var(--ease),
+              padding var(--motion-med) var(--ease),
+              border-color var(--motion-med) var(--ease);
+}
+
+#side.collapsed {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-left-color: transparent;
+}
+
+/* Show a small "expand" affordance when collapsed (desktop only) */
+@media (min-width: 761px) {
+  #side.collapsed { visibility: hidden; }
+}
+
+/* ── Tip strip (top of grid) ─────────────────────────────────────────────── */
+#tipstrip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border-soft);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  min-height: 36px;
+}
+#tipstrip .tip-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── Status bar (bottom of grid) ─────────────────────────────────────────── */
+#statusbar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--color-surface-alt);
+  border-top: 1px solid var(--color-border-soft);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  min-height: 36px;
+}
+#statusbar .summary { color: var(--color-text); }
+#statusbar .quickstats {
+  display: flex;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#statusbar .quickstats .qs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#statusbar .quickstats .qs b {
+  color: var(--color-text-heading);
+  font-weight: 600;
+}
+
+/* ── Headings, hints ─────────────────────────────────────────────────────── */
+h1 {
+  font-size: 15px;
+  margin: 0 0 12px;
+  color: var(--color-text-heading);
+  letter-spacing: -0.005em;
+}
+
+h2 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-text-muted);
+  margin: 18px 0 6px;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 4px 0;
+}
+
+/* Sections that show/hide based on the active mode */
+.side-section { display: none; }
+.side-section.visible {
+  display: block;
+  animation: fade-in var(--motion-med) var(--ease);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Narrow screens: sidebar slides in over the grid ─────────────────────── */
+@media (max-width: 760px) {
+  :root { --sidebar-width: 300px; }
+  #side {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 15;
+    box-shadow: var(--shadow-lg);
+    /* Mobile uses transform-based slide, so width transitions don't tear. */
+    width: var(--sidebar-width);
+    transition: transform var(--motion-med) var(--ease);
+  }
+  #side.collapsed {
+    width: var(--sidebar-width);
+    padding: 16px;
+    border-left: 1px solid var(--color-border);
+    transform: translateX(100%);
+    visibility: visible;
+  }
+}

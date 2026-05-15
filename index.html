@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A* Playground — Interactive pathfinding visualizer</title>
+<meta name="description" content="An interactive, educational A* algorithm playground with step-by-step simulation and path anatomy.">
+<link rel="stylesheet" href="styles/theme.css?v=13">
+<link rel="stylesheet" href="styles/base.css?v=13">
+<link rel="stylesheet" href="styles/components.css?v=13">
+<link rel="stylesheet" href="styles/grid.css?v=13">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══════════════════════ TOP BAR ═══════════════════════ -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">A*</span>
+      <span>A* Playground</span>
+      <span class="subtitle">interactive pathfinding</span>
+    </div>
+
+    <!-- Mode switcher -->
+    <div id="mode-bar" role="tablist" aria-label="View mode">
+      <button class="mode-btn active" data-mode="playground" role="tab" aria-selected="true">Playground</button>
+      <button class="mode-btn" data-mode="anatomy" role="tab" aria-selected="false">Path Anatomy</button>
+      <button class="mode-btn" data-mode="simulation" role="tab" aria-selected="false">Step-by-Step</button>
+      <button class="mode-btn" data-mode="compare" role="tab" aria-selected="false">Compare</button>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" id="help-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="export-png-btn" title="Download grid as PNG" aria-label="Export PNG">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="sidebar-toggle" title="Toggle sidebar (B)" aria-label="Toggle sidebar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <line x1="15" y1="3" x2="15" y2="21"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" title="Toggle theme (T)" aria-label="Toggle theme">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+             class="icon-theme-moon">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+             class="icon-theme-sun">
+          <circle cx="12" cy="12" r="4"/>
+          <line x1="12" y1="2"  x2="12" y2="4"/>
+          <line x1="12" y1="20" x2="12" y2="22"/>
+          <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/>
+          <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+          <line x1="2" y1="12" x2="4" y2="12"/>
+          <line x1="20" y1="12" x2="22" y2="12"/>
+          <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/>
+          <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════ MAIN CONTENT ═══════════════════════ -->
+  <div id="content">
+    <div id="stage">
+
+      <!-- Contextual tip strip (above grid) -->
+      <div id="tipstrip">
+        <span class="tip-icon">i</span>
+        <span id="tip-text">Left-drag to paint walls • right-drag to paint high-cost terrain • drag start/goal to move.</span>
+      </div>
+
+      <!-- Grid itself -->
+      <div id="stage-inner">
+        <svg id="grid" xmlns="http://www.w3.org/2000/svg"
+             role="img" aria-label="A-star pathfinding grid"></svg>
+        <div id="compare-stage" style="display:none" role="region" aria-label="Compare-mode grids">
+          <div class="cmp-pane">
+            <div class="cmp-title" id="compare-a-title">Config A</div>
+            <svg id="compare-a" xmlns="http://www.w3.org/2000/svg"
+                 role="img" aria-label="Configuration A grid"></svg>
+          </div>
+          <div class="cmp-pane">
+            <div class="cmp-title" id="compare-b-title">Config B</div>
+            <svg id="compare-b" xmlns="http://www.w3.org/2000/svg"
+                 role="img" aria-label="Configuration B grid"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom status bar -->
+      <div id="statusbar" role="status" aria-live="polite">
+        <div class="summary" id="status">Loading…</div>
+        <div class="quickstats" id="quickstats" aria-label="Path statistics"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+    <aside id="side" aria-label="Settings">
+      <h1 id="side-title">A* Playground</h1>
+
+      <!-- Editing — shared by all modes -->
+      <div class="group">
+        <h2 style="margin-top:0;">Quick presets</h2>
+        <div class="hint">Reset to a simple shape, then paint your own obstacles.</div>
+        <div class="row" id="presets">
+          <button data-preset="clear">Clear</button>
+          <button data-preset="straight">Straight</button>
+          <button data-preset="diagonal">Diagonal</button>
+          <button data-preset="wall">One Wall</button>
+          <button data-preset="utrap">U-Trap</button>
+          <button data-preset="maze">Maze</button>
+          <button data-preset="scatter">Scatter</button>
+        </div>
+      </div>
+
+      <!-- Teaching scenarios — each demonstrates one A* behavior -->
+      <div class="group">
+        <h2 style="margin-top:0;">Teaching scenarios</h2>
+        <div class="hint">Curated maps that each illustrate one A* behavior. Hover for the lesson.</div>
+        <div class="row" id="scenario-list"></div>
+      </div>
+
+      <!-- Grid — shared -->
+      <div class="group">
+        <h2 style="margin-top:0;">Grid</h2>
+        <label>Cell size <span><input type="range" id="cellSize" min="14" max="44" value="26" step="1"><span class="val" id="cellSizeVal">26</span>px</span></label>
+        <div class="hint">Smaller cells → finer paths, but more search work.</div>
+      </div>
+
+      <!-- A* settings — shared -->
+      <div class="group">
+        <h2 style="margin-top:0;">A* Settings</h2>
+        <label>Connectivity
+          <select id="connectivity">
+            <option value="4">4-way (no diagonals)</option>
+            <option value="8" selected>8-way (with diagonals)</option>
+          </select>
+        </label>
+        <label>Corner cutting
+          <select id="cornerCut">
+            <option value="0" selected>Block diagonal past corner</option>
+            <option value="1">Allow corner cutting</option>
+          </select>
+        </label>
+        <label>Heuristic
+          <select id="heuristic">
+            <option value="manhattan">Manhattan (|dx|+|dy|)</option>
+            <option value="octile" selected>Octile (8-way correct)</option>
+            <option value="euclidean">Euclidean (true distance)</option>
+            <option value="chebyshev">Chebyshev (max(|dx|,|dy|))</option>
+            <option value="zero">Zero (= Dijkstra)</option>
+          </select>
+        </label>
+        <label>Heuristic weight <span><input type="range" id="hWeight" min="0" max="30" value="10" step="1"><span class="val" id="hWeightVal">1.0</span>×</span></label>
+        <div class="hint">&gt;1× makes A* greedier (faster but suboptimal). 0× = Dijkstra.</div>
+      </div>
+
+      <!-- ── PLAYGROUND: Show toggles ── -->
+      <div class="group side-section" id="sec-playground-show">
+        <h2 style="margin-top:0;">Show</h2>
+        <div class="row">
+          <span class="toggle on" role="switch" aria-checked="true" tabindex="0" data-flag="showClosed">Closed set</span>
+          <span class="toggle on" role="switch" aria-checked="true" tabindex="0" data-flag="showOpen">Open set</span>
+          <span class="toggle" role="switch" aria-checked="false" tabindex="0" data-flag="showRaw">Raw cell path</span>
+          <span class="toggle on" role="switch" aria-checked="true" tabindex="0" data-flag="showCollapsed">Collapsed</span>
+          <span class="toggle" role="switch" aria-checked="false" tabindex="0" data-flag="showSimplified">String-pulled</span>
+          <span class="toggle" role="switch" aria-checked="false" tabindex="0" data-flag="showScores">f-scores</span>
+        </div>
+        <div class="hint">
+          <b>Raw</b> = every cell A* walked through.
+          <b>Collapsed</b> = only direction-change cells.
+          <b>String-pulled</b> = line-of-sight simplification.
+        </div>
+      </div>
+
+      <!-- ── ANATOMY: Show toggles ── -->
+      <div class="group side-section" id="sec-anatomy-show">
+        <h2 style="margin-top:0;">Show</h2>
+        <div class="row">
+          <span class="toggle on" role="switch" aria-checked="true" tabindex="0" data-flag="showClosed">Closed set</span>
+          <span class="toggle on" role="switch" aria-checked="true" tabindex="0" data-flag="showOpen">Open set</span>
+          <span class="toggle on" role="switch" aria-checked="true" tabindex="0" data-flag="showAltPaths">Alt paths</span>
+          <span class="toggle on" role="switch" aria-checked="true" tabindex="0" data-flag="showSegments">Step colours</span>
+          <span class="toggle" role="switch" aria-checked="false" tabindex="0" data-flag="showScores">f-scores</span>
+        </div>
+        <div class="hint">
+          <b>Alt paths</b>: amber/violet lines are valid alternative routes A* considered but scored higher.
+          <b>Step colours</b>: cyan = before cursor, indigo = current, grey = remaining.
+        </div>
+      </div>
+
+      <!-- ── SIMULATION: Show toggles ── -->
+      <div class="group side-section" id="sec-simulation-show">
+        <h2 style="margin-top:0;">Show</h2>
+        <div class="row">
+          <span class="toggle on" role="switch" aria-checked="true" tabindex="0" data-flag="showClosed">Closed set</span>
+          <span class="toggle on" role="switch" aria-checked="true" tabindex="0" data-flag="showOpen">Open set</span>
+          <span class="toggle" role="switch" aria-checked="false" tabindex="0" data-flag="showScores">f-scores</span>
+        </div>
+        <div class="hint">Colours update frame by frame. <b>f-scores</b> show the computed f value of each cell.</div>
+      </div>
+
+      <!-- ── SIMULATION: Controls panel ── -->
+      <div class="group side-section" id="sec-simulation-controls">
+        <h2 style="margin-top:0;">Step-by-Step Simulation</h2>
+        <div class="hint">Watch A* explore the grid one expansion at a time. Each frame shows which cell was picked from the frontier and why.</div>
+        <div class="sim-controls">
+          <button id="sim-play" class="primary">▶ Play</button>
+          <button id="sim-pause" disabled>⏸ Pause</button>
+          <button id="sim-step">Step →</button>
+          <button id="sim-reset">↺ Reset</button>
+        </div>
+        <div class="sim-speed">
+          Speed <input type="range" id="sim-speed" min="1" max="10" value="5"> <span id="sim-speed-val">5</span>
+        </div>
+        <input type="range" id="sim-scrubber" min="0" max="0" value="0">
+        <div class="sim-progress" id="sim-progress">Frame 0 / 0</div>
+        <div class="sim-explain" id="sim-explain">Press Play or Step to start the simulation.</div>
+      </div>
+
+      <!-- ── SIMULATION: Pseudocode panel (frame-linked highlight) ── -->
+      <div class="group side-section" id="sec-simulation-pseudocode">
+        <h2 style="margin-top:0;">Algorithm (pseudocode)</h2>
+        <div class="hint">The highlighted line is what A* is doing at the current frame.</div>
+        <pre id="pseudo-code" class="pseudo"></pre>
+      </div>
+
+      <!-- ── SIMULATION: Open-set inspector ── -->
+      <div class="group side-section" id="sec-simulation-openset">
+        <h2 style="margin-top:0;">Open set (top 10 by f)</h2>
+        <div class="hint">A* always pops the smallest f. These are the next candidates.</div>
+        <div id="openset-table" class="openset"></div>
+      </div>
+
+      <!-- ── COMPARE: Configuration A ── -->
+      <div class="group side-section" id="sec-compare-a">
+        <h2 style="margin-top:0;">Config A (left)</h2>
+        <label>Heuristic
+          <select id="cmp-a-heuristic">
+            <option value="manhattan" selected>Manhattan</option>
+            <option value="octile">Octile</option>
+            <option value="euclidean">Euclidean</option>
+            <option value="chebyshev">Chebyshev</option>
+            <option value="zero">Zero (Dijkstra)</option>
+          </select>
+        </label>
+        <label>Weight <span><input type="range" id="cmp-a-weight" min="0" max="30" value="10" step="1"><span class="val" id="cmp-a-weight-val">1.0</span>×</span></label>
+      </div>
+
+      <!-- ── COMPARE: Configuration B ── -->
+      <div class="group side-section" id="sec-compare-b">
+        <h2 style="margin-top:0;">Config B (right)</h2>
+        <label>Heuristic
+          <select id="cmp-b-heuristic">
+            <option value="manhattan">Manhattan</option>
+            <option value="octile" selected>Octile</option>
+            <option value="euclidean">Euclidean</option>
+            <option value="chebyshev">Chebyshev</option>
+            <option value="zero">Zero (Dijkstra)</option>
+          </select>
+        </label>
+        <label>Weight <span><input type="range" id="cmp-b-weight" min="0" max="30" value="10" step="1"><span class="val" id="cmp-b-weight-val">1.0</span>×</span></label>
+      </div>
+
+      <!-- ── COMPARE: Delta strip ── -->
+      <div class="group side-section" id="sec-compare-delta">
+        <h2 style="margin-top:0;">Δ comparison</h2>
+        <div id="compare-delta" class="compare-delta"></div>
+      </div>
+
+      <!-- ── ANATOMY: Path anatomy panel ── -->
+      <div class="group side-section" id="sec-anatomy-panel">
+        <h2 style="margin-top:0;">Path Anatomy</h2>
+        <div id="anatomy-content"><span class="no-path">Run A* first by placing start &amp; goal.</span></div>
+      </div>
+
+      <!-- Stats — shared -->
+      <div class="group">
+        <h2 style="margin-top:0;">Stats</h2>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <!-- Single consolidated legend (renders mode-specific rows from JS) -->
+      <div class="group">
+        <h2 style="margin-top:0;" id="legend-title">Legend</h2>
+        <div class="legend" id="legend-content"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

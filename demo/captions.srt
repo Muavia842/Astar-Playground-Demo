@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:04,000
+A* Pathfinding — made visual
+
+2
+00:00:04,000 --> 00:00:08,500
+Paint walls. Drag start and goal.
+
+3
+00:00:08,500 --> 00:00:14,000
+The path adapts live as the map changes.
+
+4
+00:00:14,000 --> 00:00:19,000
+Step-by-Step: watch every iteration
+
+5
+00:00:19,000 --> 00:00:26,000
+The pseudocode line lights up in sync with each expansion.
+
+6
+00:00:26,000 --> 00:00:32,000
+Path Anatomy: hover any step
+
+7
+00:00:32,000 --> 00:00:38,000
+See g, h, f — and why A* rejected the alternatives.
+
+8
+00:00:38,000 --> 00:00:45,000
+Compare mode: same map, two heuristics
+
+9
+00:00:45,000 --> 00:00:52,000
+Dijkstra explores 3× more cells than Manhattan.
+
+10
+00:00:52,000 --> 00:00:57,000
+Weighted A*. 4-way ↔ 8-way connectivity.
+
+11
+00:00:57,000 --> 00:01:01,500
+Teaching scenarios. Light & dark theme.
+
+12
+00:01:01,500 --> 00:01:05,000
+One-click PNG export.
+
+13
+00:01:05,000 --> 00:01:15,000
+Open source. No build step. Pure ES modules.
