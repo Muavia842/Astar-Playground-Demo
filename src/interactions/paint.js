@@ -2,10 +2,10 @@
 // Owns the shared `drag` object that tracks the current mouse-drag intent.
 // Waypoint and grid interactions both manipulate it.
 //
-// Phase 4 update: supports multiple SVG surfaces (the singleton #grid plus
-// the two compare-mode SVGs). The mousedown listener is attached per-SVG;
-// the mousemove handler resolves which SVG is under the cursor each frame
-// so a drag started in compare-a can continue into compare-b.
+// Supports multiple SVG surfaces (the singleton #grid plus the two compare-
+// mode SVGs). The mousedown listener is attached per-SVG; the mousemove
+// handler resolves which SVG is under the cursor each frame so a drag started
+// in compare-a can continue into compare-b.
 
 let drag = null;
 

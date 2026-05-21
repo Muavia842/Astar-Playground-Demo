@@ -158,6 +158,6 @@ function formatKeys(s) {
 export function openCheatsheet() {
   ensureModal().classList.add('open');
 }
-export function closeCheatsheet() {
+function closeCheatsheet() {
   if (modalEl) modalEl.classList.remove('open');
 }

@@ -144,10 +144,9 @@ export function renderSimFrame(state, waypoints, simRef) {
     frame.done ? '✓ Simulation complete — goal found.' :
     `Simulating… expanding (${curCx},${curCy})  f=${fv2}`;
 
-  // Phase 3 — education layer:
-  //  - pseudocode highlight tracks the current frame
-  //  - open-set inspector shows the next-to-be-popped candidates
-  //  - "why it mattered" toast fires once when the goal is reached
+  // Education side-panels: pseudocode highlight tracks the current frame,
+  // open-set inspector shows the next-to-be-popped candidates, and the
+  // "why it mattered" toast fires once when the goal is reached.
   highlightFrame(frame);
   renderOpenSet(state, frame);
   if (frame.done) maybeShowWhyItMatteredToast(state, simRef);

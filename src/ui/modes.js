@@ -8,7 +8,7 @@ import { setTip } from './tip.js';
 import { renderPseudocode, resetPseudocode } from './pseudocode.js';
 import { clearOpenSet } from './openSetInspector.js';
 
-export const MODE_SECTIONS = {
+const MODE_SECTIONS = {
   playground: ['sec-playground-show'],
   anatomy:    ['sec-anatomy-show', 'sec-anatomy-panel'],
   simulation: [
@@ -20,7 +20,7 @@ export const MODE_SECTIONS = {
   compare: ['sec-compare-a', 'sec-compare-b', 'sec-compare-delta'],
 };
 
-export const MODE_TITLES = {
+const MODE_TITLES = {
   playground: 'A* Playground',
   anatomy:    'A* Path Anatomy',
   simulation: 'A* Step-by-Step',

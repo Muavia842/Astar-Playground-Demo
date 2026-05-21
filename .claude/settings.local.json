@@ -6,7 +6,13 @@
       "Bash(mkdir -p styles src/algorithms src/render src/ui src/interactions)",
       "Bash(node -e ' *)",
       "Bash(node ./_t.mjs)",
-      "Bash(rm ./_t.mjs)"
+      "Bash(rm ./_t.mjs)",
+      "Bash(grep -v \"^$\")",
+      "Bash(python -m http.server 8765)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:8765/index.html\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:8765/src/main.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:8765/src/ui/cellTooltip.js\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:8765/src/ui/shortcuts.js\")"
     ]
   }
 }

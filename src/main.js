@@ -7,14 +7,13 @@ import { renderAnatomyMode } from './render/anatomyMode.js';
 import { renderSimMode, simStop } from './render/simulationMode.js';
 import { renderCompareMode, compareConfig } from './render/compareMode.js';
 import { wireControls } from './ui/controls.js';
-// (Share/URL-hash feature removed — see git history if you want it back.)
 import { wireSimControls } from './ui/simControls.js';
 import { wirePresets } from './ui/presets.js';
 import { wireModeButtons, switchMode } from './ui/modes.js';
 import { wireGridInteractions } from './interactions/paint.js';
 import { initTheme, wireThemeToggle } from './ui/theme.js';
 import { wireSidebarToggle } from './ui/sidebar.js';
-import { wireCellTooltip, hideCellTooltip } from './ui/cellTooltip.js';
+import { wireCellTooltip } from './ui/cellTooltip.js';
 import { wireScenarioLibrary } from './ui/scenarios.js';
 import { wireExportButton } from './ui/exportImage.js';
 import { wireCompareControls } from './ui/compareControls.js';

@@ -108,6 +108,3 @@ export function wireCellTooltip(svg, state, simRef) {
   // waypoint) — hide eagerly so the tooltip doesn't linger over the action.
   svg.addEventListener('mousedown', hide);
 }
-
-// Expose so external code (e.g. drag start) can force-hide.
-export function hideCellTooltip() { hide(); }

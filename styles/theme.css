@@ -1,5 +1,5 @@
 /* ═══════════════════════ THEME TOKENS ═══════════════════════════════════════
-   Phase 2: refreshed palette + radius/shadow scale.
+   Palette + radius/shadow scale.
      • Brand:     indigo  #6366f1
      • Path:      indigo  (chosen / collapsed)
      • Accent:    teal    #14b8a6
@@ -72,7 +72,7 @@
   --shadow-lg: 0 10px 24px rgba(15, 23, 42, 0.10), 0 4px 8px rgba(15, 23, 42, 0.05);
   --shadow-panel: var(--shadow-xs);
 
-  /* Motion (Phase 2) */
+  /* Motion */
   --motion-fast: 120ms;
   --motion-med:  200ms;
   --motion-slow: 400ms;

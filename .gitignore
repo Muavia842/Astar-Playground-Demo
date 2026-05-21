@@ -24,7 +24,6 @@ yarn-error.log*
 _test*.mjs
 _dbg*.mjs
 _p*test.mjs
-index.original.html
 
 # Local environment
 .env

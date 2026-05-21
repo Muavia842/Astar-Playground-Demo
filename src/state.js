@@ -27,7 +27,7 @@ export const state = {
   showSegments: true,
   // Anatomy hover
   hoverStep: -1,
-  // Current mode: 'playground' | 'anatomy' | 'simulation'
+  // Current mode: 'playground' | 'anatomy' | 'simulation' | 'compare'
   mode: 'playground',
 };
 

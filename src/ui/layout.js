@@ -2,7 +2,7 @@
 // Re-derives cols/rows from the stage size while preserving any existing
 // obstacles and terrain that still fit.
 
-export function initGrid(state, cols, rows) {
+function initGrid(state, cols, rows) {
   state.cols = cols;
   state.rows = rows;
   state.blocked = new Uint8Array(cols * rows);
@@ -14,7 +14,6 @@ export function initGrid(state, cols, rows) {
 }
 
 export function fitToStage(state) {
-  // Prefer the inner grid host if present (Phase 2 layout); fall back to #stage.
   const host = document.getElementById('stage-inner') || document.getElementById('stage');
   const w = host.clientWidth  - 16;
   const h = host.clientHeight - 16;

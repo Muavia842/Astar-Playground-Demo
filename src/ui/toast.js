@@ -18,7 +18,7 @@ function ensureHost() {
   return host;
 }
 
-export function showToast(html, { ttl = 9000 } = {}) {
+function showToast(html, { ttl = 9000 } = {}) {
   const host = ensureHost();
   const toast = document.createElement('div');
   toast.className = 'toast';

@@ -1,6 +1,5 @@
 // ═══════════════════════ ADAPTIVE LEGEND ═══════════════════════════════════
-// One legend panel, content rebuilt when the mode changes. Replaces the three
-// duplicate legend sections from Phase 1.
+// One legend panel, content rebuilt when the mode changes.
 
 const SHARED_ITEMS = [
   { type: 'row', swatch: 'var(--color-start)',    label: 'Start' },

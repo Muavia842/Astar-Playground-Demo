@@ -17,6 +17,7 @@ Four modes. Frame-by-frame simulation with live pseudocode. Side-by-side configu
 - **Weighted A\*** — slide the heuristic weight from 0× to 3× to see the optimality/speed trade-off.
 - **4-way or 8-way** connectivity with optional corner-cutting.
 - **Waypoints** — drag the path itself to insert a waypoint; right-click a waypoint to remove it.
+- **High-cost terrain** — right-drag empty cells to paint terrain that A\* will traverse but prefer to avoid (3× cost multiplier).
 - **Open-set inspector** — top-10 cells in the frontier sorted by `f`, with the next-to-pop highlighted.
 - **Per-cell tooltip** — hover any cell to see its `g`/`h`/`f` scores.
 - **"Why it mattered" toast** — after a simulation, a silent Dijkstra runs in the background to surface how much work the heuristic saved.
@@ -24,10 +25,6 @@ Four modes. Frame-by-frame simulation with live pseudocode. Side-by-side configu
 - **PNG export** — download the current grid as a high-DPI image.
 - **Light / dark theme** with system-preference detection.
 - **Fully keyboard-driven** — `Space` plays, `←/→` steps, `R` resets, `1-4` switches modes, `?` shows the cheatsheet.
-
-## Live demo
-
-> Add your GitHub Pages URL here once deployed.
 
 ## Run locally
 
@@ -143,9 +140,8 @@ Tested on Chrome, Firefox, and Safari. Requires native ES modules and `getBoundi
 
 Issues and PRs welcome. Some ideas for follow-ups:
 
-- Cost-weighted terrain (high-cost cells, not just blocked / unblocked).
 - Quiz mode ("which cell does A\* expand next?").
-- Real maze generators (recursive backtracker, recursive division).
+- Additional maze generators (recursive division, Wilson's, Eller's).
 - Mobile / touch support (currently mouse-only).
 
 If you add a new heuristic, drop it into `src/algorithms/heuristics.js` and wire its key into the `<select id="heuristic">` in `index.html`.

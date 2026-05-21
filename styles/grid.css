@@ -82,6 +82,24 @@
   .cell-closed, .cell-open, .path-collapsed { animation: none; }
 }
 
+/* Suppress re-entry animations while the user is mid-drag so the path line
+   and explored cells stay visible continuously instead of flickering on each
+   re-render. */
+body.is-dragging .cell-closed,
+body.is-dragging .cell-open,
+body.is-dragging .cell-blocked,
+body.is-dragging .path-collapsed,
+body.is-dragging .path-raw,
+body.is-dragging .path-simplified,
+body.is-dragging .path-chosen,
+body.is-dragging .seg-before,
+body.is-dragging .seg-current,
+body.is-dragging .seg-after,
+body.is-dragging .cell-sim-current {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* ── Anatomy paths ─────────────────────────────────────────────────────── */
 .path-chosen {
   stroke: var(--color-brand);
